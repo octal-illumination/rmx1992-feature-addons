@@ -4,8 +4,8 @@
          "-Xjvm-default=all",
          "-opt-in=kotlin.ExperimentalStdlibApi",
          "-opt-in=kotlin.RequiresOptIn",
-+        # Upstream GameSpace uses deprecated framework APIs (PhoneStateListener, InputMonitor, etc.)
-+        # and annotation-target warnings; suppress to keep the ROM build zero-warning (Rule 5).
++        // Upstream GameSpace uses deprecated framework APIs (PhoneStateListener, InputMonitor, etc.)
++        // and annotation-target warnings; suppress to keep the ROM build zero-warning (Rule 5).
 +        "-nowarn",
          "-P plugin:androidx.compose.compiler.plugins.kotlin:sourceInformation=true",
      ],
