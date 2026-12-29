@@ -5,7 +5,7 @@ set -u
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 LOCK="$HERE/upstreams.lock"
 drift=0
-while IFS='|' read -r kind id repo branch pinned dest; do
+while IFS='|' read -r kind id repo branch pinned _; do
   [ "$kind" = "git" ] || continue
   case "$repo" in
     *github.com)
