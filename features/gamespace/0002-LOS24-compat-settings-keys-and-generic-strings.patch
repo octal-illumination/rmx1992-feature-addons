@@ -1,19 +1,8 @@
 diff --git a/app/src/main/kotlin/com/crdroid/gamespace/data/SystemSettings.kt b/app/src/main/kotlin/com/crdroid/gamespace/data/SystemSettings.kt
-index 67460aa..42051d6 100644
+index 67460aa..7ba4917 100644
 --- a/app/src/main/kotlin/com/crdroid/gamespace/data/SystemSettings.kt
 +++ b/app/src/main/kotlin/com/crdroid/gamespace/data/SystemSettings.kt
-@@ -16,6 +16,10 @@
-  */
- package com.crdroid.gamespace.data
- 
-+// LOS 24 compat: these crDroid framework Settings keys are not present in stock LineageOS.
-+private const val SETTING_STATUS_BAR_BRIGHTNESS_CONTROL = "status_bar_brightness_control"
-+private const val SETTING_PULSE_BASS_HAPTICS = "pulse_bass_haptics"
-+
- import android.annotation.SuppressLint
- import android.content.Context
- import android.os.PowerManager
-@@ -70,12 +74,12 @@ class SystemSettings @Inject constructor(
+@@ -70,12 +70,12 @@ class SystemSettings @Inject constructor(
      var statusbarBrightness
          get() =
              Settings.System.getIntForUser(
@@ -28,7 +17,7 @@ index 67460aa..42051d6 100644
                  if (value) 1 else 0, UserHandle.USER_CURRENT
              )
          }
-@@ -190,12 +194,12 @@ class SystemSettings @Inject constructor(
+@@ -190,15 +190,19 @@ class SystemSettings @Inject constructor(
      var pulseBassHaptics
          get() =
              Settings.Secure.getIntForUser(
@@ -43,6 +32,13 @@ index 67460aa..42051d6 100644
                  value, UserHandle.USER_CURRENT
              )
          }
+ 
+     private fun Boolean.toInt() = if (this) 1 else 0
+ }
++
++// LOS 24 compat: these crDroid framework Settings keys are not present in stock LineageOS.
++private const val SETTING_STATUS_BAR_BRIGHTNESS_CONTROL = "status_bar_brightness_control"
++private const val SETTING_PULSE_BASS_HAPTICS = "pulse_bass_haptics"
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
 index d676060..711e496 100644
 --- a/app/src/main/res/values/strings.xml
