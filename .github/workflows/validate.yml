@@ -19,10 +19,8 @@ jobs:
       - name: gamespace patch applies to pinned upstream
         run: |
           set -eu
-          line="$(awk -F'|' '$1=="git" && $2=="gamespace"{print $3"|"$4"|"$5}' upstreams.lock)"
-          IFS='|' read -r repo branch commit <<EOF2
-$line
-EOF2
+          line="$(awk -F'|' '$1=="git" && $2=="gamespace"{print $3" "$4" "$5}' upstreams.lock)"
+          read -r repo branch commit <<< "$line"
           git clone --depth 1 -b "$branch" "$repo" "$RUNNER_TEMP/GameSpace"
           git -C "$RUNNER_TEMP/GameSpace" fetch -q --depth 1 origin "$commit" || true
           git -C "$RUNNER_TEMP/GameSpace" checkout -q --detach "$commit"
