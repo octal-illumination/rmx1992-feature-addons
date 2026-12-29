@@ -1,0 +1,6 @@
+# Note: This code is purely AI-generated.
+# rmx1992-feature-addons upstream lock — pipe-separated:
+# kind|id|repo|branch|commit|path
+git|gamespace|https://github.com/Evolution-X/packages_apps_GameSpace|cnb|50da9aef2fb407ce855a8fb54b90836e7bb2bd74|packages/apps/GameSpace
+git|crdroid-settings|https://github.com/crdroidandroid/android_packages_apps_crDroidSettings|17.0|-|packages/apps/crDroidSettings
+git|evolver|https://github.com/Evolution-X/packages_apps_Evolver|cnb|-|packages/apps/Evolver

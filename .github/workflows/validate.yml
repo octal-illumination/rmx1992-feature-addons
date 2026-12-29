@@ -1,0 +1,30 @@
+# Note: This code is purely AI-generated.
+name: validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: shell syntax
+        run: |
+          for s in scripts/*.sh; do bash -n "$s"; done
+          if command -v shellcheck >/dev/null; then shellcheck -S warning -x scripts/*.sh; fi
+      - name: gamespace patch applies to pinned upstream
+        run: |
+          set -eu
+          line="$(awk -F'|' '$1=="git" && $2=="gamespace"{print $3"|"$4"|"$5}' upstreams.lock)"
+          IFS='|' read -r repo branch commit <<EOF2
+$line
+EOF2
+          git clone --depth 1 -b "$branch" "$repo" "$RUNNER_TEMP/GameSpace"
+          git -C "$RUNNER_TEMP/GameSpace" fetch -q --depth 1 origin "$commit" || true
+          git -C "$RUNNER_TEMP/GameSpace" checkout -q --detach "$commit"
+          for p in features/gamespace/0*.patch; do git -C "$RUNNER_TEMP/GameSpace" apply --check "$p"; done
+          echo "gamespace compat patch applies cleanly"

@@ -1,0 +1,36 @@
+# Note: This code is purely AI-generated.
+name: sync-upstreams
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  drift:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: check upstream drift
+        id: check
+        run: |
+          set +e
+          bash scripts/check-upstream-drift.sh > "$RUNNER_TEMP/drift.txt" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/drift.txt"
+          echo "drift=$rc" >> "$GITHUB_OUTPUT"
+          { echo 'REPORT<<EOF'; cat "$RUNNER_TEMP/drift.txt"; echo 'EOF'; } >> "$GITHUB_ENV"
+          exit 0
+      - name: open or update drift issue
+        if: steps.check.outputs.drift == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Upstream feature-addons drift detected"
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title" --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$REPORT"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$REPORT"
+          fi
