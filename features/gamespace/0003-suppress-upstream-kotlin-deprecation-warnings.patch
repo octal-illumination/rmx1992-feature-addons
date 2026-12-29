@@ -1,24 +1,6 @@
-diff --git a/app/src/main/Android.bp b/app/src/main/Android.bp
-index 8efe377..22b3267 100644
 --- a/app/src/main/Android.bp
 +++ b/app/src/main/Android.bp
-@@ -23,7 +23,6 @@ android_app {
-         "gson",
-         "hilt_android",
-         "org.lineageos.platform.internal",
--        "com.crdroid.apps.resources",
-         "androidx.activity_activity-compose",
-         "androidx.compose.animation_animation",
-         "androidx.compose.animation_animation-core",
-@@ -34,7 +33,6 @@ android_app {
-         "kotlinx-coroutines-core",
-         "androidx.lifecycle_lifecycle-runtime-ktx",
-         "PlatformComposeSceneTransitionLayout",
--        "commonutils",
-         "vendor.lineage.powershare-V1-java",
-     ],
- 
-@@ -42,6 +40,9 @@ android_app {
+@@ -40,6 +40,9 @@
          "-Xjvm-default=all",
          "-opt-in=kotlin.ExperimentalStdlibApi",
          "-opt-in=kotlin.RequiresOptIn",
