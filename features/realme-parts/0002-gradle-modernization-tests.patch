@@ -117,6 +117,67 @@ index 0000000..94cbbcf
 +++ b/settingslib-stubs/src/main/AndroidManifest.xml
 @@ -0,0 +1 @@
 +<manifest xmlns:android="http://schemas.android.com/apk/res/android" />
+diff --git a/settingslib-stubs/src/main/java/android/os/ServiceManager.java b/settingslib-stubs/src/main/java/android/os/ServiceManager.java
+new file mode 100644
+index 0000000..729e97a
+--- /dev/null
++++ b/settingslib-stubs/src/main/java/android/os/ServiceManager.java
+@@ -0,0 +1,7 @@
++// Note: This code is purely AI-generated. Compile-only hidden-API stub for Gradle builds.
++package android.os;
++public final class ServiceManager {
++    private ServiceManager() {}
++    public static IBinder getService(String name) { return null; }
++    public static IBinder checkService(String name) { return null; }
++}
+diff --git a/settingslib-stubs/src/main/java/android/os/SystemProperties.java b/settingslib-stubs/src/main/java/android/os/SystemProperties.java
+new file mode 100644
+index 0000000..c85bf29
+--- /dev/null
++++ b/settingslib-stubs/src/main/java/android/os/SystemProperties.java
+@@ -0,0 +1,8 @@
++// Note: This code is purely AI-generated. Compile-only hidden-API stub for Gradle builds.
++package android.os;
++public final class SystemProperties {
++    private SystemProperties() {}
++    public static String get(String key, String def) { return def; }
++    public static void set(String key, String val) {}
++    public static int getInt(String key, int def) { return def; }
++}
+diff --git a/settingslib-stubs/src/main/java/android/service/dreams/IDreamManager.java b/settingslib-stubs/src/main/java/android/service/dreams/IDreamManager.java
+new file mode 100644
+index 0000000..c33a71d
+--- /dev/null
++++ b/settingslib-stubs/src/main/java/android/service/dreams/IDreamManager.java
+@@ -0,0 +1,9 @@
++// Note: This code is purely AI-generated. Compile-only hidden-API stub for Gradle builds.
++package android.service.dreams;
++public interface IDreamManager {
++    boolean isDreaming();
++    final class Stub {
++        private Stub() {}
++        public static IDreamManager asInterface(android.os.IBinder binder) { return null; }
++    }
++}
+diff --git a/settingslib-stubs/src/main/java/com/android/internal/R.java b/settingslib-stubs/src/main/java/com/android/internal/R.java
+new file mode 100644
+index 0000000..0c1a4ee
+--- /dev/null
++++ b/settingslib-stubs/src/main/java/com/android/internal/R.java
+@@ -0,0 +1,13 @@
++// Note: This code is purely AI-generated. Compile-only hidden-API stub for Gradle builds.
++package com.android.internal;
++public final class R {
++    public static final class styleable {
++        public static final int[] ProgressBar = {};
++        public static final int ProgressBar_max = 0;
++        public static final int ProgressBar_min = 1;
++        public static final int[] SeekBarPreference = {};
++        public static final int SeekBarPreference_layout = 0;
++    }
++    public static final class layout { public static final int preference_widget_seekbar = 0; }
++    public static final class attr { public static final int seekBarPreferenceStyle = 0; }
++}
 diff --git a/settingslib-stubs/src/main/java/com/android/settingslib/collapsingtoolbar/CollapsingToolbarBaseActivity.java b/settingslib-stubs/src/main/java/com/android/settingslib/collapsingtoolbar/CollapsingToolbarBaseActivity.java
 new file mode 100644
 index 0000000..5c05b81
@@ -133,10 +194,10 @@ index 0000000..5c05b81
 +}
 diff --git a/settingslib-stubs/src/main/java/com/android/settingslib/widget/MainSwitchPreference.java b/settingslib-stubs/src/main/java/com/android/settingslib/widget/MainSwitchPreference.java
 new file mode 100644
-index 0000000..853d2c6
+index 0000000..98ff47a
 --- /dev/null
 +++ b/settingslib-stubs/src/main/java/com/android/settingslib/widget/MainSwitchPreference.java
-@@ -0,0 +1,12 @@
+@@ -0,0 +1,13 @@
 +// Note: This code is purely AI-generated.
 +// Compile-only stub for standalone Gradle builds; the ROM provides the real SettingsLib class.
 +package com.android.settingslib.widget;
@@ -148,6 +209,7 @@ index 0000000..853d2c6
 +public class MainSwitchPreference extends SwitchPreferenceCompat {
 +    public MainSwitchPreference(Context context) { super(context); }
 +    public MainSwitchPreference(Context context, AttributeSet attrs) { super(context, attrs); }
++    public void addOnSwitchChangeListener(Object listener) {}
 +}
 diff --git a/src/build.gradle b/src/build.gradle
 index 7626cf3..040ad8f 100644

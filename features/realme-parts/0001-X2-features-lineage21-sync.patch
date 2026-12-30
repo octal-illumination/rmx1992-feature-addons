@@ -349,6 +349,17 @@ index 0000000..0289a66
 +    android:tint="?android:attr/textColorSecondary">
 +    <path android:fillColor="#000000" android:pathData="M4,2A2,2 0 0,0 2,4V14H4V4H14V2H4M8,6A2,2 0 0,0 6,8V18H8V8H18V6H8M20,12V20H12V12H20M20,10H12A2,2 0 0,0 10,12V20A2,2 0 0,0 12,22H20A2,2 0 0,0 22,20V12A2,2 0 0,0 20,10M14,13V19L18,16L14,13Z" />
 +</vector>
+diff --git a/res/values/config.xml b/res/values/config.xml
+new file mode 100644
+index 0000000..d29966f
+--- /dev/null
++++ b/res/values/config.xml
+@@ -0,0 +1,5 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <bool name="config_dozeAlwaysOnEnabled">true</bool>
++    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
++</resources>
 diff --git a/res/values/strings.xml b/res/values/strings.xml
 index 5d1fad0..c64b333 100644
 --- a/res/values/strings.xml
@@ -772,7 +783,7 @@ index e77a852..33c8805 100644
          // Remove CABC preference if device is unsupported
          if (!CABC_DeviceMatched) {
 diff --git a/src/com/realmeparts/DeviceSettingsActivity.java b/src/com/realmeparts/DeviceSettingsActivity.java
-index 7adb007..0775e7a 100644
+index 7adb007..f7a2985 100644
 --- a/src/com/realmeparts/DeviceSettingsActivity.java
 +++ b/src/com/realmeparts/DeviceSettingsActivity.java
 @@ -17,14 +17,13 @@
@@ -816,7 +827,7 @@ index 7adb007..0775e7a 100644
 -            true,
 -            aodContentObserver
 -        );
-+                Settings.Secure.getUriFor(Settings.Secure.DOZE_ALWAYS_ON),
++                Settings.Secure.getUriFor("doze_always_on"),
 +                true, aodContentObserver);
      }
  
@@ -941,6 +952,33 @@ index 099b620..566a287 100644
      }
  
      private boolean hasRestoredTunable(Context context) {
+diff --git a/src/com/realmeparts/Utils.java b/src/com/realmeparts/Utils.java
+index 5a9081d..5952bc7 100644
+--- a/src/com/realmeparts/Utils.java
++++ b/src/com/realmeparts/Utils.java
+@@ -26,7 +26,6 @@ import android.os.Build;
+ import android.os.Handler;
+ import android.os.Looper;
+ import android.os.SystemProperties;
+-import android.os.UserHandle;
+ import android.util.Log;
+ 
+ import java.io.BufferedReader;
+@@ -310,12 +309,12 @@ public class Utils {
+     }
+ 
+     public static void startService(Context context, Class<?> serviceClass ) {
+-        context.startServiceAsUser(new Intent(context, serviceClass), UserHandle.CURRENT);
++        context.startService(new Intent(context, serviceClass));
+         Log.d("DeviceSettings", "Starting "+ serviceClass.getCanonicalName());
+     }
+ 
+     public static void stopService(Context context, Class<?> serviceClass ) {
+-        context.stopServiceAsUser(new Intent(context, serviceClass), UserHandle.CURRENT);
++        context.stopService(new Intent(context, serviceClass));
+         Log.d("DeviceSettings", "Stopping "+ serviceClass.getCanonicalName());
+     }
+ 
 diff --git a/src/com/realmeparts/doze/AmdSensor.java b/src/com/realmeparts/doze/AmdSensor.java
 new file mode 100644
 index 0000000..56a277c
@@ -1290,35 +1328,34 @@ index 6f5ec47..2b4c91d 100644
      }
  }
 diff --git a/src/com/realmeparts/doze/DozeUtils.java b/src/com/realmeparts/doze/DozeUtils.java
-index cbb1364..dc174ad 100644
+index cbb1364..742bc69 100644
 --- a/src/com/realmeparts/doze/DozeUtils.java
 +++ b/src/com/realmeparts/doze/DozeUtils.java
-@@ -20,80 +20,80 @@ package com.realmeparts.doze;
- import android.content.Context;
- import android.content.Intent;
+@@ -22,82 +22,79 @@ import android.content.Intent;
  import android.content.pm.PackageManager;
-+import android.hardware.display.AmbientDisplayConfiguration;
  import android.hardware.Sensor;
  import android.hardware.SensorManager;
 -import android.hardware.display.AmbientDisplayConfiguration;
 -import android.os.PowerManager;
 -import android.os.SystemClock;
-+import android.os.UserHandle;
  import android.provider.Settings;
  import android.util.Log;
 -
  import androidx.preference.PreferenceManager;
  
 -import com.realmeparts.Utils;
-+import static android.provider.Settings.Secure.DOZE_ALWAYS_ON;
-+import static android.provider.Settings.Secure.DOZE_ENABLED;
++import com.realmeparts.R;
++
  
  public final class DozeUtils {
  
 -    protected static final String WAKE_ON_GESTURE_KEY = "wake_on_gesture";
-     protected static final String ALWAYS_ON_DISPLAY = "always_on_display";
--
+-    protected static final String ALWAYS_ON_DISPLAY = "always_on_display";
++    public static final String DOZE_ALWAYS_ON = "doze_always_on";
++    public static final String DOZE_ENABLED = "doze_enabled";
+ 
 -    protected static final String CATEG_TILT_SENSOR = "tilt_sensor";
++    protected static final String ALWAYS_ON_DISPLAY = "always_on_display";
 +    protected static final String CATEG_PICKUP_SENSOR = "pickup_sensor";
      protected static final String CATEG_PROX_SENSOR = "proximity_sensor";
      protected static final String DOZE_ENABLE = "doze_enable";
@@ -1334,14 +1371,12 @@ index cbb1364..dc174ad 100644
  
 +    public static void startService(Context context) {
 +        if (DEBUG) Log.d(TAG, "Starting service");
-+        context.startServiceAsUser(new Intent(context, DozeService.class),
-+                UserHandle.CURRENT);
++        context.startService(new Intent(context, DozeService.class));
 +    }
 +
 +    protected static void stopService(Context context) {
 +        if (DEBUG) Log.d(TAG, "Stopping service");
-+        context.stopServiceAsUser(new Intent(context, DozeService.class),
-+                UserHandle.CURRENT);
++        context.stopService(new Intent(context, DozeService.class));
 +    }
 +
      public static void checkDozeService(Context context) {
@@ -1389,29 +1424,32 @@ index cbb1364..dc174ad 100644
 -        }
 +    protected static void launchDozePulse(Context context) {
 +        if (DEBUG) Log.d(TAG, "Launch doze pulse");
-+        context.sendBroadcastAsUser(new Intent(DOZE_INTENT),
-+                new UserHandle(UserHandle.USER_CURRENT));
++        context.sendBroadcast(new Intent(DOZE_INTENT));
      }
  
      protected static boolean enableAlwaysOn(Context context, boolean enable) {
 -        return Settings.Secure.putInt(context.getContentResolver(), "DOZE_ALWAYS_ON".toLowerCase(), enable ? 1 : 0);
-+        return Settings.Secure.putIntForUser(context.getContentResolver(),
-+                DOZE_ALWAYS_ON, enable ? 1 : 0, UserHandle.USER_CURRENT);
++        return Settings.Secure.putInt(context.getContentResolver(),
++                DOZE_ALWAYS_ON, enable ? 1 : 0);
      }
  
--    public static boolean isAlwaysOnEnabled(Context context) {
-+    protected static boolean isAlwaysOnEnabled(Context context) {
+     public static boolean isAlwaysOnEnabled(Context context) {
          final boolean enabledByDefault = context.getResources()
-                 .getBoolean(com.android.internal.R.bool.config_dozeAlwaysOnEnabled);
+-                .getBoolean(com.android.internal.R.bool.config_dozeAlwaysOnEnabled);
++                .getBoolean(R.bool.config_dozeAlwaysOnEnabled);
  
 -        return Settings.Secure.getInt(context.getContentResolver(), "DOZE_ALWAYS_ON".toLowerCase(), alwaysOnDisplayAvailable(context) && enabledByDefault ? 1 : 0) != 0;
-+        return Settings.Secure.getIntForUser(context.getContentResolver(),
-+                DOZE_ALWAYS_ON, alwaysOnDisplayAvailable(context) && enabledByDefault ? 1 : 0,
-+                UserHandle.USER_CURRENT) != 0;
++        return Settings.Secure.getInt(context.getContentResolver(),
++                DOZE_ALWAYS_ON, alwaysOnDisplayAvailable(context) && enabledByDefault ? 1 : 0) != 0;
      }
  
      protected static boolean alwaysOnDisplayAvailable(Context context) {
-@@ -105,28 +105,27 @@ public final class DozeUtils {
+-        return new AmbientDisplayConfiguration(context).alwaysOnAvailable();
++        return context.getResources().getBoolean(R.bool.config_dozeAlwaysOnDisplayAvailable);
+     }
+ 
+     protected static boolean isGestureEnabled(Context context, String gesture) {
+@@ -105,28 +102,27 @@ public final class DozeUtils {
                  .getBoolean(gesture, false);
      }
  
@@ -1449,7 +1487,7 @@ index cbb1364..dc174ad 100644
              if (type.equals(sensor.getStringType())) {
                  return sensor;
 diff --git a/src/com/realmeparts/doze/ProximitySensor.java b/src/com/realmeparts/doze/ProximitySensor.java
-index 880e479..aee7a68 100644
+index 880e479..6ee2109 100644
 --- a/src/com/realmeparts/doze/ProximitySensor.java
 +++ b/src/com/realmeparts/doze/ProximitySensor.java
 @@ -1,5 +1,5 @@
@@ -1520,7 +1558,7 @@ index 880e479..aee7a68 100644
 +                if (isRaiseToWake) {
 +                    mWakeLock.acquire(WAKELOCK_TIMEOUT_MS);
 +                    mPowerManager.wakeUp(SystemClock.uptimeMillis(),
-+                        PowerManager.WAKE_REASON_GESTURE, TAG);
++                        4 /* WAKE_REASON_GESTURE */, TAG);
 +                } else {
 +                    DozeUtils.launchDozePulse(mContext);
 +                }
@@ -1540,7 +1578,7 @@ index 880e479..aee7a68 100644
              return delta >= POCKET_MIN_DELTA_NS;
          }
 diff --git a/src/com/realmeparts/doze/TiltSensor.java b/src/com/realmeparts/doze/TiltSensor.java
-index ce94849..3f615bd 100644
+index ce94849..7bbbcd2 100644
 --- a/src/com/realmeparts/doze/TiltSensor.java
 +++ b/src/com/realmeparts/doze/TiltSensor.java
 @@ -1,5 +1,5 @@
@@ -1627,7 +1665,7 @@ index ce94849..3f615bd 100644
 +            if (isRaiseToWake || isSmartWake) {
 +                mWakeLock.acquire(WAKELOCK_TIMEOUT_MS);
 +                mPowerManager.wakeUp(SystemClock.uptimeMillis(),
-+                PowerManager.WAKE_REASON_GESTURE, TAG);
++                4 /* WAKE_REASON_GESTURE */, TAG);
 +            } else {
 +                DozeUtils.launchDozePulse(mContext);
 +            }
