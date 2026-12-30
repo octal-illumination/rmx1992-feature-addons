@@ -70,7 +70,7 @@ jobs:
           set -eu
           git clone --depth 1 --filter=blob:none --sparse -b lineage-24.0 \
             https://github.com/LineageOS/android_packages_apps_Settings.git "$RUNNER_TEMP/Settings"
-          git -C "$RUNNER_TEMP/Settings" sparse-checkout set Android.bp res/xml/top_level_settings.xml
+          git -C "$RUNNER_TEMP/Settings" sparse-checkout set --no-cone /Android.bp /res/xml/top_level_settings.xml
           git -C "$RUNNER_TEMP/Settings" apply --check \
             "$GITHUB_WORKSPACE/features/crdroid-settings/settings/0001-settings-integrate-crdroid-quicksettings.patch"
           python3 - <<'PY'
