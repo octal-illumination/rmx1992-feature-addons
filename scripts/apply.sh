@@ -61,6 +61,36 @@ else
   log "feature gamespace disabled"
 fi
 
+if [ "${ENABLE_REALMEPARTS:-0}" = "1" ]; then
+  IFS='|' read -r repo branch commit dest_rel <<EOF
+$(lock_fields realme-parts)
+EOF
+  [ -n "${commit:-}" ] && [ "${commit:-}" != "-" ] || die "realme-parts pin missing in upstreams.lock"
+  DEST="$TREE/$dest_rel"
+  checkout_git "$DEST" "$repo" "$branch" "$commit"
+  for p in "$HERE"/features/realme-parts/0*.patch; do
+    [ -e "$p" ] || continue
+    if git -C "$DEST" apply --reverse --check "$p" 2>/dev/null; then
+      log "realme-parts patch already applied: $(basename "$p")"
+    elif git -C "$DEST" apply --check "$p"; then
+      git -C "$DEST" apply "$p"
+      log "realme-parts patch applied: $(basename "$p")"
+    else
+      die "realme-parts patch cannot apply: $(basename "$p")"
+    fi
+  done
+  # Device tree still carries the old in-tree copy at the pinned SHA; remove it so the
+  # upstream-synced package is the only RealmeParts module (device.mk already lists it).
+  if [ -d "$TREE/device/realme/X2/RealmeParts" ]; then
+    rm -rf "$TREE/device/realme/X2/RealmeParts"
+    log "removed in-tree device/X2/RealmeParts (feature-addons package is authoritative)"
+  fi
+  grep -q 'RealmeParts' "$TREE/device/realme/X2/device.mk" || die "device.mk does not request RealmeParts"
+  log "enabled feature realme-parts (HyperTeam lineage-21 @ ${commit:0:8} + X2/modern patches)"
+else
+  log "feature realme-parts disabled (in-tree copy remains)"
+fi
+
 if [ "${ENABLE_CRDROID_SETTINGS:-0}" = "1" ] || [ "${ENABLE_EVOLVER:-0}" = "1" ]; then
   die "ENABLE_CRDROID_SETTINGS/ENABLE_EVOLVER is a planned feature with no integration port yet; leave 0"
 fi

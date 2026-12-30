@@ -1,0 +1,242 @@
+diff --git a/build.gradle b/build.gradle
+index fbecea2..dc07be1 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -1,21 +1,18 @@
+-// Top-level build file where you can add configuration options common to all sub-projects/modules.
++// Modernized RealmeParts Gradle build (P2-3)
+ buildscript {
+     repositories {
+         google()
+-        jcenter()
++        mavenCentral()
+     }
+     dependencies {
+-        classpath 'com.android.tools.build:gradle:4.1.2'
+-
+-        // NOTE: Do not place your application dependencies here; they belong
+-        // in the individual module build.gradle files
++        classpath 'com.android.tools.build:gradle:7.4.2'
+     }
+ }
+ 
+ allprojects {
+     repositories {
+         google()
+-        jcenter()
++        mavenCentral()
+     }
+ }
+ 
+diff --git a/gradle-compat-res/values/compat.xml b/gradle-compat-res/values/compat.xml
+new file mode 100644
+index 0000000..4ce9905
+--- /dev/null
++++ b/gradle-compat-res/values/compat.xml
+@@ -0,0 +1,11 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Gradle-only compatibility resources (ROM build uses SettingsLib/devicesettings). -->
++<resources>
++    <style name="Theme.SubSettingsBase" parent="@android:style/Theme.Material.Light.NoActionBar" />
++    <string name="ambient_display_title">Ambient display</string>
++    <string name="ambient_display_gestures_title">Ambient display gestures</string>
++    <string name="ambient_display_gestures_summary">Additional gestures to wake the screen</string>
++    <string name="ambient_display_always_on_title">Always on</string>
++    <string name="ambient_display_always_on_summary">Show time, notification icons, and other info. Increased battery usage.</string>
++    <string name="dialog_ok">OK</string>
++</resources>
+diff --git a/gradle.properties b/gradle.properties
+index 52f5917..150f321 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -1,19 +1,3 @@
+-# Project-wide Gradle settings.
+-# IDE (e.g. Android Studio) users:
+-# Gradle settings configured through the IDE *will override*
+-# any settings specified in this file.
+-# For more details on how to configure your build environment visit
+-# http://www.gradle.org/docs/current/userguide/build_environment.html
+-# Specifies the JVM arguments used for the daemon process.
+-# The setting is particularly useful for tweaking memory settings.
+ org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+-# When configured, Gradle will run in incubating parallel mode.
+-# This option should only be used with decoupled projects. More details, visit
+-# http://www.gradle.org/docs/current/userguide/multi_project_builds.html#sec:decoupled_projects
+-# org.gradle.parallel=true
+-# AndroidX package structure to make it clearer which packages are bundled with the
+-# Android operating system, and which are packaged with your app"s APK
+-# https://developer.android.com/topic/libraries/support-library/androidx-rn
+ android.useAndroidX=true
+-# Automatically convert third-party libraries to use AndroidX
+-android.enableJetifier=true
+\ No newline at end of file
++android.enableJetifier=false
+diff --git a/gradle/wrapper/gradle-wrapper.properties b/gradle/wrapper/gradle-wrapper.properties
+index 75a4244..a5d10f7 100644
+--- a/gradle/wrapper/gradle-wrapper.properties
++++ b/gradle/wrapper/gradle-wrapper.properties
+@@ -3,4 +3,4 @@ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+ zipStoreBase=GRADLE_USER_HOME
+ zipStorePath=wrapper/dists
+-distributionUrl=https\://services.gradle.org/distributions/gradle-6.8.3-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-7.6.4-bin.zip
+diff --git a/settings.gradle b/settings.gradle
+index 4a8fcd5..a301128 100644
+--- a/settings.gradle
++++ b/settings.gradle
+@@ -1,2 +1,2 @@
+-include ':src'
++include ':src', ':settingslib-stubs'
+ rootProject.name = "RealmeParts"
+diff --git a/settingslib-stubs/build.gradle b/settingslib-stubs/build.gradle
+new file mode 100644
+index 0000000..734e0c5
+--- /dev/null
++++ b/settingslib-stubs/build.gradle
+@@ -0,0 +1,15 @@
++plugins {
++    id 'com.android.library'
++}
++android {
++    namespace 'com.android.settingslib.stubs'
++    compileSdk 33
++    defaultConfig { minSdk 26 }
++    compileOptions {
++        sourceCompatibility JavaVersion.VERSION_11
++        targetCompatibility JavaVersion.VERSION_11
++    }
++}
++dependencies {
++    implementation 'androidx.preference:preference:1.2.0'
++}
+diff --git a/settingslib-stubs/src/main/AndroidManifest.xml b/settingslib-stubs/src/main/AndroidManifest.xml
+new file mode 100644
+index 0000000..94cbbcf
+--- /dev/null
++++ b/settingslib-stubs/src/main/AndroidManifest.xml
+@@ -0,0 +1 @@
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" />
+diff --git a/settingslib-stubs/src/main/java/com/android/settingslib/collapsingtoolbar/CollapsingToolbarBaseActivity.java b/settingslib-stubs/src/main/java/com/android/settingslib/collapsingtoolbar/CollapsingToolbarBaseActivity.java
+new file mode 100644
+index 0000000..5c05b81
+--- /dev/null
++++ b/settingslib-stubs/src/main/java/com/android/settingslib/collapsingtoolbar/CollapsingToolbarBaseActivity.java
+@@ -0,0 +1,8 @@
++// Note: This code is purely AI-generated.
++// Compile-only stub for standalone Gradle builds; the ROM provides the real SettingsLib class.
++package com.android.settingslib.collapsingtoolbar;
++
++import android.app.Activity;
++
++public class CollapsingToolbarBaseActivity extends Activity {
++}
+diff --git a/settingslib-stubs/src/main/java/com/android/settingslib/widget/MainSwitchPreference.java b/settingslib-stubs/src/main/java/com/android/settingslib/widget/MainSwitchPreference.java
+new file mode 100644
+index 0000000..853d2c6
+--- /dev/null
++++ b/settingslib-stubs/src/main/java/com/android/settingslib/widget/MainSwitchPreference.java
+@@ -0,0 +1,12 @@
++// Note: This code is purely AI-generated.
++// Compile-only stub for standalone Gradle builds; the ROM provides the real SettingsLib class.
++package com.android.settingslib.widget;
++
++import android.content.Context;
++import android.util.AttributeSet;
++import androidx.preference.SwitchPreferenceCompat;
++
++public class MainSwitchPreference extends SwitchPreferenceCompat {
++    public MainSwitchPreference(Context context) { super(context); }
++    public MainSwitchPreference(Context context, AttributeSet attrs) { super(context, attrs); }
++}
+diff --git a/src/build.gradle b/src/build.gradle
+index 7626cf3..040ad8f 100644
+--- a/src/build.gradle
++++ b/src/build.gradle
+@@ -3,23 +3,26 @@ plugins {
+ }
+ 
+ android {
+-    compileSdkVersion 30
+-    buildToolsVersion "30.0.3"
++    namespace 'com.realmeparts'
++    compileSdk 33
+ 
+     defaultConfig {
+         applicationId "com.realmeparts"
+-        minSdkVersion 26
+-        targetSdkVersion 30
++        minSdk 26
++        targetSdk 33
+         versionCode 1
+         versionName "1.0"
+     }
+ 
+     sourceSets {
+         main {
+-            res.srcDirs = ['../res', 'libs/resources_settings']
++            res.srcDirs = ['../res', '../gradle-compat-res']
+             java.srcDirs = ['../src']
+             manifest.srcFile '../AndroidManifest.xml'
+         }
++        test {
++            java.srcDirs = ['../test']
++        }
+     }
+ 
+     buildTypes {
+@@ -29,16 +32,16 @@ android {
+         }
+     }
+     compileOptions {
+-        sourceCompatibility JavaVersion.VERSION_1_8
+-        targetCompatibility JavaVersion.VERSION_1_8
++        sourceCompatibility JavaVersion.VERSION_11
++        targetCompatibility JavaVersion.VERSION_11
+     }
+ }
+ 
+ dependencies {
+-    compileOnly fileTree(dir: 'libs', include: ['*.aar', '*.jar'], exclude: [])
+-
+-    implementation 'androidx.appcompat:appcompat:1.2.0'
+-    implementation 'com.google.android.material:material:1.3.0'
+-    implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
+-    implementation "androidx.preference:preference:1.1.1"
++    compileOnly project(':settingslib-stubs')
++    implementation 'androidx.appcompat:appcompat:1.6.1'
++    implementation 'com.google.android.material:material:1.9.0'
++    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
++    implementation 'androidx.preference:preference:1.2.0'
++    testImplementation 'junit:junit:4.13.2'
+ }
+diff --git a/test/java/com/realmeparts/DeviceFeatureMatcherTest.java b/test/java/com/realmeparts/DeviceFeatureMatcherTest.java
+new file mode 100644
+index 0000000..d7e7da4
+--- /dev/null
++++ b/test/java/com/realmeparts/DeviceFeatureMatcherTest.java
+@@ -0,0 +1,24 @@
++// Note: This code is purely AI-generated.
++package com.realmeparts;
++
++import static org.junit.Assert.assertFalse;
++import static org.junit.Assert.assertTrue;
++
++import java.util.Arrays;
++import java.util.Collections;
++import org.junit.Test;
++
++public class DeviceFeatureMatcherTest {
++    @Test public void matchesCaseInsensitiveSubstring() {
++        assertTrue(DeviceFeatureMatcher.matches("RMX1992L1", Arrays.asList("RMX1992", "RMX1993")));
++        assertTrue(DeviceFeatureMatcher.matches("rmx1992", Collections.singletonList("RMX1992")));
++    }
++
++    @Test public void rejectsUnknownOrEmpty() {
++        assertFalse(DeviceFeatureMatcher.matches("RMX1992", Collections.singletonList("RMX1851")));
++        assertFalse(DeviceFeatureMatcher.matches("RMX1992", Collections.emptyList()));
++        assertFalse(DeviceFeatureMatcher.matches(null, Collections.singletonList("RMX1992")));
++        assertFalse(DeviceFeatureMatcher.matches("RMX1992", null));
++        assertFalse(DeviceFeatureMatcher.matches("RMX1992", Arrays.asList("", null)));
++    }
++}

@@ -26,3 +26,34 @@ jobs:
           git -C "$RUNNER_TEMP/GameSpace" checkout -q --detach "$commit"
           for p in "$GITHUB_WORKSPACE"/features/gamespace/0*.patch; do git -C "$RUNNER_TEMP/GameSpace" apply --check "$p"; done
           echo "gamespace compat patch applies cleanly"
+  realme-parts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch apply check against pinned upstream
+        run: |
+          set -eu
+          line="$(awk -F'|' '$1=="git" && $2=="realme-parts"{print $3" "$4" "$5}' upstreams.lock)"
+          read -r repo branch commit <<< "$line"
+          git clone --depth 1 -b "$branch" "$repo" "$RUNNER_TEMP/RealmeParts"
+          git -C "$RUNNER_TEMP/RealmeParts" fetch -q --depth 1 origin "$commit" || true
+          git -C "$RUNNER_TEMP/RealmeParts" checkout -q --detach "$commit"
+          for p in "$GITHUB_WORKSPACE"/features/realme-parts/0*.patch; do
+            git -C "$RUNNER_TEMP/RealmeParts" apply --check "$p"
+            git -C "$RUNNER_TEMP/RealmeParts" apply "$p"
+          done
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: install Android SDK 33
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-33" "build-tools;33.0.2" >/dev/null
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '7.6.4'
+      - name: RealmeParts unit tests + debug APK
+        working-directory: ${{ runner.temp }}/RealmeParts
+        run: gradle --no-daemon testDebugUnitTest assembleDebug
