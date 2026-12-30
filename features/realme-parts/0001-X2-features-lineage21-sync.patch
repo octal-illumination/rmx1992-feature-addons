@@ -1487,7 +1487,7 @@ index cbb1364..742bc69 100644
              if (type.equals(sensor.getStringType())) {
                  return sensor;
 diff --git a/src/com/realmeparts/doze/ProximitySensor.java b/src/com/realmeparts/doze/ProximitySensor.java
-index 880e479..6ee2109 100644
+index 880e479..1ed5a92 100644
 --- a/src/com/realmeparts/doze/ProximitySensor.java
 +++ b/src/com/realmeparts/doze/ProximitySensor.java
 @@ -1,5 +1,5 @@
@@ -1546,7 +1546,7 @@ index 880e479..6ee2109 100644
          mExecutorService = Executors.newSingleThreadExecutor();
      }
  
-@@ -60,10 +68,17 @@ public class ProximitySensor implements SensorEventListener {
+@@ -60,10 +68,16 @@ public class ProximitySensor implements SensorEventListener {
  
      @Override
      public void onSensorChanged(SensorEvent event) {
@@ -1557,15 +1557,14 @@ index 880e479..6ee2109 100644
 -                DozeUtils.wakeOrLaunchDozePulse(mContext);
 +                if (isRaiseToWake) {
 +                    mWakeLock.acquire(WAKELOCK_TIMEOUT_MS);
-+                    mPowerManager.wakeUp(SystemClock.uptimeMillis(),
-+                        4 /* WAKE_REASON_GESTURE */, TAG);
++                    mPowerManager.wakeUp(android.os.SystemClock.uptimeMillis());
 +                } else {
 +                    DozeUtils.launchDozePulse(mContext);
 +                }
              }
          } else {
              mInPocketTime = event.timestamp;
-@@ -74,10 +89,8 @@ public class ProximitySensor implements SensorEventListener {
+@@ -74,10 +88,8 @@ public class ProximitySensor implements SensorEventListener {
      private boolean shouldPulse(long timestamp) {
          long delta = timestamp - mInPocketTime;
  
@@ -1578,7 +1577,7 @@ index 880e479..6ee2109 100644
              return delta >= POCKET_MIN_DELTA_NS;
          }
 diff --git a/src/com/realmeparts/doze/TiltSensor.java b/src/com/realmeparts/doze/TiltSensor.java
-index ce94849..7bbbcd2 100644
+index ce94849..420d1ac 100644
 --- a/src/com/realmeparts/doze/TiltSensor.java
 +++ b/src/com/realmeparts/doze/TiltSensor.java
 @@ -1,5 +1,5 @@
@@ -1631,7 +1630,7 @@ index ce94849..7bbbcd2 100644
          mExecutorService = Executors.newSingleThreadExecutor();
      }
  
-@@ -57,17 +66,35 @@ public class TiltSensor implements SensorEventListener {
+@@ -57,17 +66,34 @@ public class TiltSensor implements SensorEventListener {
  
      @Override
      public void onSensorChanged(SensorEvent event) {
@@ -1664,15 +1663,14 @@ index ce94849..7bbbcd2 100644
 -            DozeUtils.wakeOrLaunchDozePulse(mContext);
 +            if (isRaiseToWake || isSmartWake) {
 +                mWakeLock.acquire(WAKELOCK_TIMEOUT_MS);
-+                mPowerManager.wakeUp(SystemClock.uptimeMillis(),
-+                4 /* WAKE_REASON_GESTURE */, TAG);
++                mPowerManager.wakeUp(android.os.SystemClock.uptimeMillis());
 +            } else {
 +                DozeUtils.launchDozePulse(mContext);
 +            }
          }
      }
  
-@@ -79,9 +106,9 @@ public class TiltSensor implements SensorEventListener {
+@@ -79,9 +105,9 @@ public class TiltSensor implements SensorEventListener {
      protected void enable() {
          if (DEBUG) Log.d(TAG, "Enabling");
          submit(() -> {

@@ -146,14 +146,14 @@ index 0000000..c85bf29
 +}
 diff --git a/settingslib-stubs/src/main/java/android/service/dreams/IDreamManager.java b/settingslib-stubs/src/main/java/android/service/dreams/IDreamManager.java
 new file mode 100644
-index 0000000..c33a71d
+index 0000000..086f451
 --- /dev/null
 +++ b/settingslib-stubs/src/main/java/android/service/dreams/IDreamManager.java
 @@ -0,0 +1,9 @@
 +// Note: This code is purely AI-generated. Compile-only hidden-API stub for Gradle builds.
 +package android.service.dreams;
 +public interface IDreamManager {
-+    boolean isDreaming();
++    boolean isDreaming() throws android.os.RemoteException;
 +    final class Stub {
 +        private Stub() {}
 +        public static IDreamManager asInterface(android.os.IBinder binder) { return null; }
