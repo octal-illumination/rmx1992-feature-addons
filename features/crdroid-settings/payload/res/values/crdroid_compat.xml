@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crdroid_quicksettings_title">Quick Settings</string>
+    <string name="crdroid_quicksettings_summary">crDroid Settings: quick settings layout, header image, shade and tile options</string>
+</resources>

@@ -30,5 +30,16 @@ else
   ok "realme-parts disabled by config"
 fi
 
+if [ "${ENABLE_CRDROID_SETTINGS:-0}" = "1" ]; then
+  DEST="$TREE/packages/apps/Settings/crDroidSettings"
+  SET="$TREE/packages/apps/Settings"
+  if [ -f "$DEST/src/com/crdroid/settings/fragments/QuickSettings.java" ]; then ok "crDroid QuickSettings source present"; else bad "crDroid QuickSettings source missing"; fi
+  if grep -q 'crDroidSettings/src' "$SET/Android.bp" 2>/dev/null; then ok "Settings Android.bp includes crDroidSettings"; else bad "Settings Android.bp missing crDroidSettings"; fi
+  if grep -q 'top_level_crdroid_quicksettings' "$SET/res/xml/top_level_settings.xml" 2>/dev/null; then ok "Settings top-level entry added"; else bad "Settings top-level entry missing"; fi
+  if grep -q 'com.crdroid.settings.fragments.QuickSettings' "$SET/res/xml/top_level_settings.xml" 2>/dev/null; then ok "QuickSettings fragment wired"; else bad "QuickSettings fragment not wired"; fi
+else
+  ok "crdroid-settings disabled by config"
+fi
+
 [ "$fail" -eq 0 ] && echo "feature-addons verify: PASS" || echo "feature-addons verify: FAIL"
 exit "$fail"

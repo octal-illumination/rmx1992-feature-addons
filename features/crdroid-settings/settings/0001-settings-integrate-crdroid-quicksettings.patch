@@ -1,0 +1,41 @@
+diff --git a/Android.bp b/Android.bp
+index 7f51f2e..01feb01 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -55,6 +55,8 @@ android_library {
+     srcs: [
+         "src/**/*.java",
+         "src/**/*.kt",
++        "crDroidSettings/src/**/*.java",
++        "crDroidSettings/src/**/*.kt",
+     ],
+     exclude_srcs: [
+         "src/com/android/settings/biometrics/fingerprint2/lib/**/*.kt",
+@@ -65,6 +67,7 @@ android_library {
+         "res",
+         "res-export", // for external usage
+         "res-product",
++        "crDroidSettings/res",
+     ],
+     optional_uses_libs: ["com.android.extensions.appfunctions"],
+     static_libs: [
+diff --git a/res/xml/top_level_settings.xml b/res/xml/top_level_settings.xml
+index 93f4c9f..929c14b 100644
+--- a/res/xml/top_level_settings.xml
++++ b/res/xml/top_level_settings.xml
+@@ -164,6 +164,15 @@
+             android:summary="@string/summary_placeholder"
+             settings:highlightableMenuKey="@string/menu_key_about_device"
+             settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController"/>
++
++        <com.android.settings.widget.HomepagePreference
++            android:fragment="com.crdroid.settings.fragments.QuickSettings"
++            android:icon="@drawable/ic_qs_tile"
++            android:key="top_level_crdroid_quicksettings"
++            android:order="0"
++            android:title="@string/crdroid_quicksettings_title"
++            android:summary="@string/crdroid_quicksettings_summary"
++            settings:controller="com.crdroid.settings.TopLevelSettingsPreferenceController"/>
+     </PreferenceCategory>
+ 
+     <PreferenceCategory

@@ -91,8 +91,36 @@ else
   log "feature realme-parts disabled (in-tree copy remains)"
 fi
 
-if [ "${ENABLE_CRDROID_SETTINGS:-0}" = "1" ] || [ "${ENABLE_EVOLVER:-0}" = "1" ]; then
-  die "ENABLE_CRDROID_SETTINGS/ENABLE_EVOLVER is a planned feature with no integration port yet; leave 0"
+if [ "${ENABLE_CRDROID_SETTINGS:-0}" = "1" ]; then
+  IFS='|' read -r repo branch commit dest_rel <<EOF
+$(lock_fields crdroid-settings)
+EOF
+  [ -n "${commit:-}" ] && [ "${commit:-}" != "-" ] || die "crdroid-settings pin missing in upstreams.lock"
+  checkout_git "$TREE/$dest_rel" "$repo" "$branch" "$commit"
+  SETTINGS="$TREE/packages/apps/Settings"
+  [ -f "$SETTINGS/Android.bp" ] || die "Settings app missing at $SETTINGS"
+  rm -rf "$SETTINGS/crDroidSettings"
+  mkdir -p "$SETTINGS/crDroidSettings"
+  cp -a "$HERE/features/crdroid-settings/payload/." "$SETTINGS/crDroidSettings/"
+  PATCHES="$HERE/features/crdroid-settings/settings"
+  for p in "$PATCHES"/0*.patch; do
+    [ -e "$p" ] || continue
+    if git -C "$SETTINGS" apply --reverse --check "$p" 2>/dev/null; then
+      log "crdroid-settings Settings patch already applied: $(basename "$p")"
+    elif git -C "$SETTINGS" apply --check "$p"; then
+      git -C "$SETTINGS" apply "$p"
+      log "crdroid-settings Settings patch applied: $(basename "$p")"
+    else
+      die "crdroid-settings Settings patch cannot apply: $(basename "$p")"
+    fi
+  done
+  log "enabled feature crdroid-settings (selective QuickSettings port, upstream ${commit:0:8})"
+else
+  log "feature crdroid-settings disabled"
+fi
+
+if [ "${ENABLE_EVOLVER:-0}" = "1" ]; then
+  die "ENABLE_EVOLVER is a planned feature with no integration port yet; leave 0"
 fi
 mv "$FEATMK.tmp" "$FEATMK"
 exit 0

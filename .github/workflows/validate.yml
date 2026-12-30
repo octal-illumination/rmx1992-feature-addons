@@ -61,3 +61,22 @@ jobs:
       - name: RealmeParts unit tests + debug APK
         working-directory: ${{ runner.temp }}/RealmeParts
         run: gradle --no-daemon testDebugUnitTest assembleDebug
+  crdroid-settings:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Settings integration patch applies to LineageOS lineage-24.0
+        run: |
+          set -eu
+          git clone --depth 1 --filter=blob:none --sparse -b lineage-24.0 \
+            https://github.com/LineageOS/android_packages_apps_Settings.git "$RUNNER_TEMP/Settings"
+          git -C "$RUNNER_TEMP/Settings" sparse-checkout set Android.bp res/xml/top_level_settings.xml
+          git -C "$RUNNER_TEMP/Settings" apply --check \
+            "$GITHUB_WORKSPACE/features/crdroid-settings/settings/0001-settings-integrate-crdroid-quicksettings.patch"
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path("features/crdroid-settings/payload")
+          assert (p / "src/com/crdroid/settings/fragments/QuickSettings.java").is_file()
+          assert (p / "res/xml/crdroid_settings_quicksettings.xml").is_file()
+          print("crdroid-settings payload OK")
+          PY
