@@ -1,8 +1,8 @@
 diff --git a/build.gradle b/build.gradle
-index fbecea2..dc07be1 100644
+index fbecea2..5e71ed3 100644
 --- a/build.gradle
 +++ b/build.gradle
-@@ -1,21 +1,18 @@
+@@ -1,24 +1,23 @@
 -// Top-level build file where you can add configuration options common to all sub-projects/modules.
 +// Modernized RealmeParts Gradle build (P2-3)
  buildscript {
@@ -28,6 +28,11 @@ index fbecea2..dc07be1 100644
      }
  }
  
+ task clean(type: Delete) {
+     delete rootProject.buildDir
+ }
++
++project(':src').buildDir = file("${rootDir}/build/src-module")
 diff --git a/gradle-compat-res/values/compat.xml b/gradle-compat-res/values/compat.xml
 new file mode 100644
 index 0000000..4ce9905

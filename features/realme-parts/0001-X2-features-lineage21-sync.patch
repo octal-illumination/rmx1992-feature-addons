@@ -1487,7 +1487,7 @@ index cbb1364..742bc69 100644
              if (type.equals(sensor.getStringType())) {
                  return sensor;
 diff --git a/src/com/realmeparts/doze/ProximitySensor.java b/src/com/realmeparts/doze/ProximitySensor.java
-index 880e479..1ed5a92 100644
+index 880e479..3074384 100644
 --- a/src/com/realmeparts/doze/ProximitySensor.java
 +++ b/src/com/realmeparts/doze/ProximitySensor.java
 @@ -1,5 +1,5 @@
@@ -1557,7 +1557,7 @@ index 880e479..1ed5a92 100644
 -                DozeUtils.wakeOrLaunchDozePulse(mContext);
 +                if (isRaiseToWake) {
 +                    mWakeLock.acquire(WAKELOCK_TIMEOUT_MS);
-+                    mPowerManager.wakeUp(android.os.SystemClock.uptimeMillis());
++                    wakeUpDevice();
 +                } else {
 +                    DozeUtils.launchDozePulse(mContext);
 +                }
@@ -1576,8 +1576,22 @@ index 880e479..1ed5a92 100644
          } else if (DozeUtils.isPocketGestureEnabled(mContext)) {
              return delta >= POCKET_MIN_DELTA_NS;
          }
+@@ -103,4 +115,13 @@ public class ProximitySensor implements SensorEventListener {
+             mSensorManager.unregisterListener(this, mSensor);
+         });
+     }
++    private void wakeUpDevice() {
++        try {
++            java.lang.reflect.Method m = PowerManager.class.getMethod(
++                    "wakeUp", long.class, int.class, String.class);
++            m.invoke(mPowerManager, android.os.SystemClock.uptimeMillis(), 4, TAG);
++        } catch (Exception e) {
++            android.util.Log.e(TAG, "wakeUp unavailable", e);
++        }
++    }
+ }
 diff --git a/src/com/realmeparts/doze/TiltSensor.java b/src/com/realmeparts/doze/TiltSensor.java
-index ce94849..420d1ac 100644
+index ce94849..6df8c59 100644
 --- a/src/com/realmeparts/doze/TiltSensor.java
 +++ b/src/com/realmeparts/doze/TiltSensor.java
 @@ -1,5 +1,5 @@
@@ -1663,7 +1677,7 @@ index ce94849..420d1ac 100644
 -            DozeUtils.wakeOrLaunchDozePulse(mContext);
 +            if (isRaiseToWake || isSmartWake) {
 +                mWakeLock.acquire(WAKELOCK_TIMEOUT_MS);
-+                mPowerManager.wakeUp(android.os.SystemClock.uptimeMillis());
++                wakeUpDevice();
 +            } else {
 +                DozeUtils.launchDozePulse(mContext);
 +            }
@@ -1682,6 +1696,20 @@ index ce94849..420d1ac 100644
          });
      }
  
+@@ -91,4 +117,13 @@ public class TiltSensor implements SensorEventListener {
+             mSensorManager.unregisterListener(this, mSensor);
+         });
+     }
++    private void wakeUpDevice() {
++        try {
++            java.lang.reflect.Method m = PowerManager.class.getMethod(
++                    "wakeUp", long.class, int.class, String.class);
++            m.invoke(mPowerManager, android.os.SystemClock.uptimeMillis(), 4, TAG);
++        } catch (Exception e) {
++            android.util.Log.e(TAG, "wakeUp unavailable", e);
++        }
++    }
+ }
 diff --git a/src/com/realmeparts/preferences/RadioButtonPreference.java b/src/com/realmeparts/preferences/RadioButtonPreference.java
 new file mode 100644
 index 0000000..de2fc23
