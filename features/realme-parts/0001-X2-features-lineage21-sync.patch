@@ -1,5 +1,5 @@
 diff --git a/Android.bp b/Android.bp
-index 18cafc0..b62b54c 100644
+index 18cafc0..4582c33 100644
 --- a/Android.bp
 +++ b/Android.bp
 @@ -1,7 +1,7 @@
@@ -11,15 +11,9 @@ index 18cafc0..b62b54c 100644
  //
  
  android_app {
-@@ -13,11 +13,19 @@ android_app {
-     platform_apis: true,
+@@ -14,10 +14,13 @@ android_app {
      privileged: true,
  
-+    optional_uses_libraries: [
-+        "androidx.window.extensions",
-+        "androidx.window.sidecar",
-+    ],
-+
      static_libs: [
 +        "androidx.core_core",
 +        "SettingsLib",
