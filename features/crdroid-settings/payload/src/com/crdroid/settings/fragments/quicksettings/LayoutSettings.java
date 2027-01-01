@@ -21,7 +21,6 @@ import android.os.Bundle;
 import android.os.UserHandle;
 import android.provider.Settings;
 
-import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
@@ -58,7 +57,7 @@ public class LayoutSettings extends SettingsPreferenceFragment {
 
     @Override
     public int getMetricsCategory() {
-        return MetricsProto.MetricsEvent.CRDROID_SETTINGS;
+        return android.app.settings.SettingsEnums.SETTINGS_SYSTEM_CATEGORY;
     }
 
     /**
