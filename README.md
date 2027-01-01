@@ -32,7 +32,6 @@ The device tree conditionally inherits `vendor/rmx1992/addons/features.mk` via
 
 | Feature | Upstream | Why not wired yet |
 |---|---|---|
-| `crdroid-settings` (selective QuickSettings port) | `crdroidandroid/android_packages_apps_crDroidSettings` `17.0` `539f3950` | **enabled**: QuickSettings category (QS layout/panel style/shade layout/header image/brightness/volume/ringer/tile shape/icon/animation/footer) integrated as a LOS Settings top-level entry; other categories remain unported |
 | `evolver` | `Evolution-X/packages_apps_Evolver` `cnb` | depends on Evolution-X framework patches |
 
 Not in this repo by decision: **Island/Shelter** (ordinary installable apps; install later when wanted),
