@@ -80,5 +80,9 @@ jobs:
           p = pathlib.Path("features/crdroid-settings/payload")
           assert (p / "src/com/crdroid/settings/fragments/QuickSettings.java").is_file()
           assert (p / "res/xml/crdroid_settings_quicksettings.xml").is_file()
+          for layout in ["selector_item_view.xml", "logo_option.xml", "preference_shade_layout.xml"]:
+              assert (p / "res/layout" / layout).is_file(), layout
+          for drawable in ["selector_border_edge_custom.xml", "ic_shade_layout_combined.xml", "ic_shade_layout_split.xml"]:
+              assert (p / "res/drawable" / drawable).is_file(), drawable
           print("crdroid-settings payload OK")
           PY
