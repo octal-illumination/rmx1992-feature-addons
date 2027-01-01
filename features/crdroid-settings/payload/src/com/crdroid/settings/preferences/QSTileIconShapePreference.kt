@@ -132,6 +132,8 @@ class QSTileIconShapePreference @JvmOverloads constructor(
         return 0xff000000.toInt()
     }
 
+    // A17 deprecates SOFT_INPUT_ADJUST_RESIZE; the upstream dialog still requires the resize-on-IME behavior.
+    @Suppress("DEPRECATION")
     private fun applyDialogWidth(dlg: AlertDialog) {
         val w = dlg.window ?: return
         val ctx = context
