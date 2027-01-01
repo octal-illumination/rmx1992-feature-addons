@@ -1,89 +1,36 @@
 diff --git a/Android.bp b/Android.bp
-deleted file mode 100644
-index 18cafc0..0000000
+index 18cafc0..b62b54c 100644
 --- a/Android.bp
-+++ /dev/null
-@@ -1,23 +0,0 @@
++++ b/Android.bp
+@@ -1,7 +1,7 @@
+ //
+ // Copyright (C) 2017-2021 The LineageOS Project
 -//
--// Copyright (C) 2017-2021 The LineageOS Project
--//
--// SPDX-License-Identifier: Apache-2.0
--//
--
--android_app {
--    name: "RealmeParts",
--    srcs: ["src/**/*.java"],
--    resource_dirs: ["res"],
--    init_rc: ["init/parts.rc"],
--    certificate: "platform",
--    platform_apis: true,
--    privileged: true,
--
--    static_libs: [
--        "org.lineageos.settings.resources",
--    ],
--
--    optimize: {
--        proguard_flags_files: ["proguard.flags"],
--    },
--}
-diff --git a/Android.mk b/Android.mk
-new file mode 100644
-index 0000000..212ce83
---- /dev/null
-+++ b/Android.mk
-@@ -0,0 +1,51 @@
-+#
-+# Copyright (C) 2013 The CyanogenMod Project
-+# Copyright (C) 2017 The LineageOS Project
-+#
-+# Licensed under the Apache License, Version 2.0 (the "License");
-+# you may not use this file except in compliance with the License.
-+# You may obtain a copy of the License at
-+#
-+#      http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing, software
-+# distributed under the License is distributed on an "AS IS" BASIS,
-+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+# See the License for the specific language governing permissions and
-+# limitations under the License.
-+#
+ // SPDX-License-Identifier: Apache-2.0
++// Note: This code is purely AI-generated.
+ //
+ 
+ android_app {
+@@ -13,11 +13,19 @@ android_app {
+     platform_apis: true,
+     privileged: true,
+ 
++    optional_uses_libraries: [
++        "androidx.window.extensions",
++        "androidx.window.sidecar",
++    ],
 +
-+LOCAL_PATH := $(call my-dir)
-+include $(CLEAR_VARS)
-+
-+LOCAL_SRC_FILES := $(call all-java-files-under, src)
-+LOCAL_CERTIFICATE := platform
-+LOCAL_PRIVATE_PLATFORM_APIS := true
-+LOCAL_PRIVILEGED_MODULE := true
-+LOCAL_PACKAGE_NAME := RealmeParts
-+
-+LOCAL_USE_AAPT2 := true
-+
-+LOCAL_OPTIONAL_USES_LIBRARIES := \
-+    androidx.window.extensions \
-+    androidx.window.sidecar
-+
-+LOCAL_STATIC_ANDROID_LIBRARIES := \
-+    androidx.core_core \
-+    SettingsLib
-+
-+LOCAL_RESOURCE_DIR := \
-+    $(LOCAL_PATH)/res \
-+    $(TOP)/packages/resources/devicesettings/res
-+
-+package_resource_overlays := $(strip \
-+    $(wildcard $(foreach dir, $(PRODUCT_PACKAGE_OVERLAYS), \
-+      $(addprefix $(dir)/, packages/apps/DeviceSettings/res))) \
-+    $(wildcard $(foreach dir, $(DEVICE_PACKAGE_OVERLAYS), \
-+      $(addprefix $(dir)/, packages/apps/DeviceSettings/res))))
-+
-+LOCAL_RESOURCE_DIR := $(package_resource_overlays) $(LOCAL_RESOURCE_DIR)
-+LOCAL_PROGUARD_ENABLED := optimization
-+LOCAL_PROGUARD_FLAG_FILES := proguard.flags
-+LOCAL_MODULE_TAGS := optional
-+include $(BUILD_PACKAGE)
+     static_libs: [
++        "androidx.core_core",
++        "SettingsLib",
+         "org.lineageos.settings.resources",
+     ],
+ 
+     optimize: {
++        enabled: true,
+         proguard_flags_files: ["proguard.flags"],
+     },
+ }
 diff --git a/AndroidManifest.xml b/AndroidManifest.xml
 index d52c57f..43665b8 100644
 --- a/AndroidManifest.xml

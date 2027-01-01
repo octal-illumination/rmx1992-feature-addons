@@ -79,6 +79,12 @@ EOF
       die "realme-parts patch cannot apply: $(basename "$p")"
     fi
   done
+  # A17 Soong denylists Android.mk under packages/ (androidmk_denylist.go); the synchronized
+  # package builds from Android.bp. Remove any stale Android.mk left by an older apply.
+  if [ -e "$DEST/Android.mk" ]; then
+    rm -f "$DEST/Android.mk"
+    log "removed blocked packages/apps/RealmeParts/Android.mk (Android.bp is authoritative)"
+  fi
   # Device tree still carries the old in-tree copy at the pinned SHA; remove it so the
   # upstream-synced package is the only RealmeParts module (device.mk already lists it).
   if [ -d "$TREE/device/realme/X2/RealmeParts" ]; then

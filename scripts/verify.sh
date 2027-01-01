@@ -21,7 +21,8 @@ else
 fi
 if [ "${ENABLE_REALMEPARTS:-0}" = "1" ]; then
   DEST="$TREE/packages/apps/RealmeParts"
-  if [ -f "$DEST/Android.mk" ]; then ok "RealmeParts synced source present"; else bad "RealmeParts synced source missing"; fi
+  if [ -f "$DEST/Android.bp" ]; then ok "RealmeParts synced source present (Android.bp)"; else bad "RealmeParts synced source missing Android.bp"; fi
+  if [ ! -e "$DEST/Android.mk" ]; then ok "no packages/apps/RealmeParts/Android.mk (Soong denylist safe)"; else bad "packages/apps/RealmeParts/Android.mk present (blocked under packages/)"; fi
   if [ ! -d "$TREE/device/realme/X2/RealmeParts" ]; then ok "in-tree RealmeParts removed"; else bad "in-tree RealmeParts still present (duplicate module risk)"; fi
   if grep -q 'RealmeParts' "$TREE/device/realme/X2/device.mk"; then ok "device.mk requests RealmeParts"; else bad "device.mk missing RealmeParts"; fi
   if grep -q 'AodLightService' "$DEST/AndroidManifest.xml" 2>/dev/null; then ok "lineage-21 AodLightService present"; else bad "lineage-21 AodLightService missing"; fi

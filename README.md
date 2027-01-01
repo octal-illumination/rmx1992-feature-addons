@@ -25,7 +25,7 @@ The device tree conditionally inherits `vendor/rmx1992/addons/features.mk` via
 | Feature | Default | Upstream | Notes |
 |---|---|---|---|
 | `crdroid-settings` | **enabled (selective)** | `crdroidandroid/android_packages_apps_crDroidSettings` @ `17.0` `539f3950` | QuickSettings category selective port into Settings via `crDroidSettings/src` + `res` and a top-level preference; LOS24 key compatibility; payload in `features/crdroid-settings/`. |
-| `realme-parts` | **enabled** | `HyperTeam/android_packages_apps_RealmeParts` @ `lineage-21` `778a96b1` (GPL-3.0) | Upstream-synced RealmeParts with X2 features (refresh 60/90/90-forced, screen-off gestures, AmdSensor) + Soong Android.mk + modern Gradle 7.6.4/AGP 7.4.2 + JUnit tests; applied into `packages/apps/RealmeParts` and replaces the in-tree copy at build time. |
+| `realme-parts` | **enabled** | `HyperTeam/android_packages_apps_RealmeParts` @ `lineage-21` `778a96b1` (GPL-3.0) | Upstream-synced RealmeParts with X2 features (refresh 60/90/90-forced, screen-off gestures, AmdSensor) + Soong Android.bp + modern Gradle 7.6.4/AGP 7.4.2 + JUnit tests; applied into `packages/apps/RealmeParts` and replaces the in-tree copy at build time. |
 | `gamespace` | **enabled** | `Evolution-X/packages_apps_GameSpace` @ `cnb` `50da9aef` (Apache-2.0) | Open-source GameSpace (crDroid Team); drop-in with a 2-line LOS24 Android.bp patch (removes crDroid-only `com.crdroid.apps.resources` + `commonutils` static libs). |
 
 ## Planned candidates (metadata only; disabled)
