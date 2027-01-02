@@ -1,5 +1,5 @@
 diff --git a/Android.bp b/Android.bp
-index 7f51f2e..01feb01 100644
+index 7f51f2e7c61..01feb01ec70 100644
 --- a/Android.bp
 +++ b/Android.bp
 @@ -55,6 +55,8 @@ android_library {
@@ -20,7 +20,7 @@ index 7f51f2e..01feb01 100644
      optional_uses_libs: ["com.android.extensions.appfunctions"],
      static_libs: [
 diff --git a/res/xml/top_level_settings.xml b/res/xml/top_level_settings.xml
-index 93f4c9f..929c14b 100644
+index 93f4c9fa963..929c14b69b6 100644
 --- a/res/xml/top_level_settings.xml
 +++ b/res/xml/top_level_settings.xml
 @@ -164,6 +164,15 @@
@@ -39,3 +39,43 @@ index 93f4c9f..929c14b 100644
      </PreferenceCategory>
  
      <PreferenceCategory
+diff --git a/res/xml/top_level_settings_expressive.xml b/res/xml/top_level_settings_expressive.xml
+index 818c59b66f2..acbbe9956fb 100644
+--- a/res/xml/top_level_settings_expressive.xml
++++ b/res/xml/top_level_settings_expressive.xml
+@@ -156,6 +156,15 @@
+             android:summary="@string/summary_placeholder"
+             settings:highlightableMenuKey="@string/menu_key_about_device"
+             settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController"/>
++
++        <com.android.settings.widget.HomepagePreference
++            android:fragment="com.crdroid.settings.fragments.QuickSettings"
++            android:icon="@drawable/ic_qs_tile"
++            android:key="top_level_crdroid_quicksettings"
++            android:order="0"
++            android:title="@string/crdroid_quicksettings_title"
++            android:summary="@string/crdroid_quicksettings_summary"
++            settings:controller="com.crdroid.settings.TopLevelSettingsPreferenceController"/>
+     </com.android.settingslib.widget.UntitledPreferenceCategory>
+ 
+     <com.android.settingslib.widget.UntitledPreferenceCategory
+diff --git a/res/xml/top_level_settings_expressive_desktop.xml b/res/xml/top_level_settings_expressive_desktop.xml
+index 16335e2de93..d7aa19e862c 100644
+--- a/res/xml/top_level_settings_expressive_desktop.xml
++++ b/res/xml/top_level_settings_expressive_desktop.xml
+@@ -155,6 +155,15 @@
+             android:summary="@string/summary_placeholder"
+             settings:highlightableMenuKey="@string/menu_key_about_device"
+             settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController"/>
++
++        <com.android.settings.widget.HomepagePreference
++            android:fragment="com.crdroid.settings.fragments.QuickSettings"
++            android:icon="@drawable/ic_qs_tile"
++            android:key="top_level_crdroid_quicksettings"
++            android:order="0"
++            android:title="@string/crdroid_quicksettings_title"
++            android:summary="@string/crdroid_quicksettings_summary"
++            settings:controller="com.crdroid.settings.TopLevelSettingsPreferenceController"/>
+     </com.android.settingslib.widget.UntitledPreferenceCategory>
+ 
+     <com.android.settingslib.widget.UntitledPreferenceCategory

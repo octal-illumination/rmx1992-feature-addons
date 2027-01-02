@@ -72,9 +72,14 @@ jobs:
           set -eu
           git clone --depth 1 --filter=blob:none --sparse -b lineage-24.0 \
             https://github.com/LineageOS/android_packages_apps_Settings.git "$RUNNER_TEMP/Settings"
-          git -C "$RUNNER_TEMP/Settings" sparse-checkout set --no-cone /Android.bp /res/xml/top_level_settings.xml
+          git -C "$RUNNER_TEMP/Settings" sparse-checkout set --no-cone /Android.bp /res/xml/top_level_settings.xml /res/xml/top_level_settings_expressive.xml /res/xml/top_level_settings_expressive_desktop.xml
           git -C "$RUNNER_TEMP/Settings" apply --check \
             "$GITHUB_WORKSPACE/features/crdroid-settings/settings/0001-settings-integrate-crdroid-quicksettings.patch"
+          git -C "$RUNNER_TEMP/Settings" apply \
+            "$GITHUB_WORKSPACE/features/crdroid-settings/settings/0001-settings-integrate-crdroid-quicksettings.patch"
+          for xml in top_level_settings.xml top_level_settings_expressive.xml top_level_settings_expressive_desktop.xml; do
+            grep -q top_level_crdroid_quicksettings "$RUNNER_TEMP/Settings/res/xml/$xml"
+          done
           python3 - <<'PY'
           import pathlib
           p = pathlib.Path("features/crdroid-settings/payload")
